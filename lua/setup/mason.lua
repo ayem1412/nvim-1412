@@ -3,6 +3,7 @@ local tools = {
   'stylua',
   'prettierd',
   'shfmt',
+  'biome',
   'codelldb',
   'php-debug-adapter',
   'js-debug-adapter',
