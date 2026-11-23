@@ -1,9 +1,18 @@
--- Tools that are not language servers (those are listed in setup/lsp.lua)
+-- Tools that are not language servers (those are listed in setup/lsp.lua).
+-- Anything listed here gets installed; installed language servers start by themselves.
 local tools = {
+  -- formatters
   'stylua',
   'prettierd',
   'shfmt',
   'biome',
+  -- linters
+  'eslint_d',
+  'hadolint',
+  -- language servers that are not in setup/lsp.lua
+  'tailwindcss-language-server',
+  'phpactor',
+  -- debuggers / test runners
   'codelldb',
   'php-debug-adapter',
   'js-debug-adapter',

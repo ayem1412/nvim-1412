@@ -17,6 +17,7 @@ require('mason-lspconfig').setup {
     'html',
     'cssls',
     'emmet_language_server',
+    'astro', -- Astro
     'twiggy_language_server', -- Twig
     'jsonls',
     'yamlls',

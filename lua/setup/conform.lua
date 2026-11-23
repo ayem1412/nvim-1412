@@ -21,6 +21,8 @@ require('conform').setup {
     html = prettier,
     yaml = prettier,
     markdown = prettier,
+    mdx = prettier,
+    astro = prettier, -- needs prettier-plugin-astro in the project
     -- java and php: no format on save (legacy code, keeps diffs small). <leader>cf formats via LSP.
   },
   default_format_opts = { lsp_format = 'fallback' },

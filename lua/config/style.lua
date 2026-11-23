@@ -10,7 +10,7 @@
 -- too), otherwise from the tool's own default. With none of these files, the width stays at 120.
 
 local biome_ft = { 'javascript', 'typescript', 'javascriptreact', 'typescriptreact', 'json', 'jsonc', 'css' }
-local prettier_ft = { 'vue', 'html', 'scss', 'yaml', 'markdown' }
+local prettier_ft = { 'vue', 'html', 'scss', 'yaml', 'markdown', 'mdx', 'astro' }
 
 local function find(names, buf)
   local file = vim.api.nvim_buf_get_name(buf)

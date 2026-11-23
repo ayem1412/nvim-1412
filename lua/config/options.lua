@@ -62,7 +62,7 @@ o.fileformats = 'unix,dos,mac'
 o.exrc = true -- load a trusted .nvim.lua from the project root (per-project overrides)
 
 -- Extra file types: Phalcon's Volt templates
-vim.filetype.add { extension = { volt = 'volt' } }
+vim.filetype.add { extension = { volt = 'volt', mdx = 'mdx' } }
 
 -- Performance
 o.updatetime = 200

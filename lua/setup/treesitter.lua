@@ -1,5 +1,6 @@
 -- Treesitter ("main" branch). Needs the `tree-sitter` CLI and a C compiler.
 local parsers = {
+  'astro',
   'bash',
   'c',
   'css',
@@ -47,6 +48,9 @@ if #missing > 0 then ts.install(missing) end
 
 -- Volt (Phalcon templates) looks almost like Twig, so use the Twig parser for its colors
 vim.treesitter.language.register('twig', 'volt')
+
+-- MDX has no parser of its own: read it as Markdown (the JSX parts just stay plain text)
+vim.treesitter.language.register('markdown', 'mdx')
 
 -- Turn on highlighting + indentation when a parser exists for the file
 vim.api.nvim_create_autocmd('FileType', {

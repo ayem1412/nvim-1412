@@ -91,6 +91,9 @@ return {
   },
   -- After the server starts: set this project's PHP version and send it to the server
   on_init = function(client)
+    -- Rename is a paid intelephense feature; Phpactor does it for free (after/lsp/phpactor.lua)
+    client.server_capabilities.renameProvider = false
+
     local dir = client.root_dir or vim.fs.dirname(vim.api.nvim_buf_get_name(0))
     client.settings = vim.tbl_deep_extend('force', client.settings, {
       intelephense = { environment = { phpVersion = php_version(dir) } },

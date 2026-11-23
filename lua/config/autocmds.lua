@@ -73,6 +73,8 @@ vim.api.nvim_create_autocmd('FileType', {
     'json',
     'jsonc',
     'yaml',
+    'astro',
+    'mdx',
   },
   callback = function()
     vim.bo.shiftwidth = 2

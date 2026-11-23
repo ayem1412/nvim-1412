@@ -12,6 +12,8 @@ local comment_ft = require 'Comment.ft'
 
 require('Comment').setup {
   pre_hook = function(ctx)
+    -- MDX doesn't allow <!-- --> comments, only {/* */}
+    if vim.bo.filetype == 'mdx' then return '{/* %s */}' end
     -- File without a treesitter parser: Comment.nvim (not updated since 2024) crashes on
     -- Neovim 0.12 in that case and does nothing. So give it the comment style ourselves.
     if not vim.treesitter.get_parser(0, nil, { error = false }) then

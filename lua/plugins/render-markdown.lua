@@ -2,14 +2,14 @@
 -- The raw text comes back on the line your cursor is on, so you can still edit.
 return {
   'MeanderingProgrammer/render-markdown.nvim',
-  ft = { 'markdown' },
+  ft = { 'markdown', 'mdx' },
   dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' },
-  opts = { completions = { blink = { enabled = true } } },
+  opts = { file_types = { 'markdown', 'mdx' }, completions = { blink = { enabled = true } } },
   keys = {
     {
       '<leader>um',
       function() require('render-markdown').toggle() end,
-      ft = 'markdown',
+      ft = { 'markdown', 'mdx' },
       desc = 'Toggle Markdown view',
     },
   },
