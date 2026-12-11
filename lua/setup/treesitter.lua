@@ -14,6 +14,7 @@ local parsers = {
   'javascript',
   'jsdoc',
   'json',
+  'just',
   'lua',
   'luadoc',
   'luadoc',
