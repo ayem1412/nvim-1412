@@ -2,7 +2,7 @@
 return {
   'folke/snacks.nvim',
   lazy = false,
-  priority = 900,
+  priority = 1000,
   config = function() require 'setup.snacks' end,
   keys = {
     -- Files

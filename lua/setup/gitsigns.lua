@@ -9,7 +9,7 @@ require('gitsigns').setup {
   },
   on_attach = function(buffer)
     local gs = require 'gitsigns'
-    local function map(mode, l, r, desc) vim.keymap.set(mode, l, r, { buffer = buffer, desc = desc }) end
+    local function map(mode, l, r, desc) vim.keymap.set(mode, l, r, { buf = buffer, desc = desc }) end
     map('n', ']h', function() gs.nav_hunk 'next' end, 'Next hunk')
     map('n', '[h', function() gs.nav_hunk 'prev' end, 'Prev hunk')
     map({ 'n', 'v' }, '<leader>ghs', ':Gitsigns stage_hunk<CR>', 'Stage hunk')

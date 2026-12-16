@@ -3,7 +3,6 @@ return {
   event = { 'BufReadPre', 'BufNewFile' },
   dependencies = {
     'mason-org/mason.nvim',
-    'mason-org/mason-lspconfig.nvim',
     'saghen/blink.cmp',
     'b0o/SchemaStore.nvim',
   },

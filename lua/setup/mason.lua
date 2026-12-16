@@ -1,17 +1,32 @@
--- Tools that are not language servers (those are listed in setup/lsp.lua).
--- Anything listed here gets installed; installed language servers start by themselves.
+-- Tools this config uses (Mason package names). Install the missing ones with :MasonInstallAll.
+-- Language servers also need their lspconfig name in lua/setup/lsp.lua to start.
 local tools = {
+  -- language servers
+  'lua-language-server',
+  'intelephense',
+  'phpactor',
+  'vtsls',
+  'vue-language-server',
+  'html-lsp',
+  'css-lsp',
+  'tailwindcss-language-server',
+  'emmet-language-server',
+  'astro-language-server',
+  'twiggy-language-server',
+  'json-lsp',
+  'yaml-language-server',
+  'tombi',
+  'lemminx',
+  'dockerfile-language-server',
+  'jdtls', -- started by nvim-jdtls (ftplugin/java.lua)
   -- formatters
   'stylua',
   'prettierd',
   'shfmt',
-  'biome',
+  'biome', -- formatter + language server
   -- linters
   'eslint_d',
   'hadolint',
-  -- language servers that are not in setup/lsp.lua
-  'tailwindcss-language-server',
-  'phpactor',
   -- debuggers / test runners
   'codelldb',
   'php-debug-adapter',
@@ -23,10 +38,20 @@ local tools = {
 
 require('mason').setup { ui = { border = 'rounded' } }
 
-local registry = require 'mason-registry'
-registry.refresh(function()
-  for _, name in ipairs(tools) do
-    local ok, pkg = pcall(registry.get_package, name)
-    if ok and not pkg:is_installed() then pkg:install() end
-  end
-end)
+-- Nothing is installed automatically. Run :MasonInstallAll to install whatever from the list is missing.
+vim.api.nvim_create_user_command('MasonInstallAll', function()
+  local registry = require 'mason-registry'
+  registry.refresh(function()
+    local started = {}
+    for _, name in ipairs(tools) do
+      local ok, pkg = pcall(registry.get_package, name)
+      if ok and not pkg:is_installed() then
+        pkg:install()
+        table.insert(started, name)
+      end
+    end
+    vim.notify(
+      #started == 0 and 'Mason: everything is installed' or ('Mason: installing ' .. table.concat(started, ', '))
+    )
+  end)
+end, { desc = 'Install the missing tools listed in lua/setup/mason.lua' })

@@ -42,8 +42,9 @@ git clone <this repo> ~/.config/nvim
 git clone <this repo> $env:LOCALAPPDATA\nvim
 ```
 
-Open `nvim`. lazy.nvim installs itself, then plugins, then Mason downloads the
-language servers and debuggers. Wait for it to finish, restart, run `:checkhealth`.
+Open `nvim`. lazy.nvim installs itself, then plugins. Then run `:MasonInstallAll` to download the
+language servers, formatters and debuggers (nothing is installed by itself). Wait for it to finish,
+restart, run `:checkhealth`.
 
 ## Keymaps
 
@@ -103,12 +104,24 @@ The most used ones:
 | `<space>de`             | evaluate word / selection |
 | `<space>dt`             | stop                      |
 
-- **Rust**: just `F5` in a cargo project (rustaceanvim + codelldb).
+- **Rust**: just `F5` in a cargo project (rustaceanvim + codelldb), or `<space>rd` to pick what to debug.
 - **Java**: `F5` lists main classes (Spring Boot app included). `<space>dn` debugs the test under cursor.
 - **PHP**: enable Xdebug in WAMP, then `F5` → "Listen for Xdebug…", refresh the page in the browser.
   Xdebug 3 uses port 9003, old Xdebug 2 (PHP 5) uses 9000. Both are configured.
 - **JS/TS**: `F5` → launch node on current file, attach to a process, or launch Chrome against a dev server.
 - A project `.vscode/launch.json` is picked up automatically.
+
+### Rust
+
+In `.rs` files `<space>r` holds the Rust keys: `rr` run, `rt` test, `rd` debug (capital letter = run
+the last one again), `re` explain error, `rE` full compiler error, `rm` expand macro, `rc` open
+Cargo.toml, `rp` parent module, `ro` docs.rs, `rf` run clippy now. `K` shows hover with actions,
+`<space>ca` groups rust-analyzer's code actions. rust-analyzer builds into `target/rust-analyzer`,
+so `cargo build` in a terminal never waits for it.
+
+In `Cargo.toml` (crates.nvim): completion for crate names, versions and features, the latest version
+shown at the end of each line, `<space>ru` / `rU` upgrade one / all crates, `rv` versions,
+`rF` features, `ro` docs.rs.
 
 ### Database
 
@@ -154,7 +167,8 @@ Long ones go to `lua/setup/<name>.lua`, and the plugin file just does
 
 To add a plugin: create `lua/plugins/<name>.lua`. To remove one: delete its file(s).
 
-Language servers: add the name to `ensure_installed` in `lua/setup/lsp.lua`.
+Language servers: add the Mason package name to `tools` in `lua/setup/mason.lua` (`:MasonInstallAll` installs it)
+and the lspconfig name to `vim.lsp.enable { ... }` in `lua/setup/lsp.lua` (starts it).
 If it needs settings, create `after/lsp/<name>.lua` returning a table.
 It's in `after/` so your settings override nvim-lspconfig's defaults.
 
@@ -164,7 +178,7 @@ It's in `after/` so your settings override nvim-lspconfig's defaults.
 | ------------------------------------------- | ---------------------------------------------------- |
 | package.json, tsconfig.json, composer.json… | jsonls + SchemaStore                                 |
 | docker-compose.yml, GitHub workflows…       | yamlls + SchemaStore                                 |
-| Cargo.toml, other TOML                      | taplo                                                |
+| Cargo.toml, other TOML                      | tombi (+ crates.nvim in Cargo.toml)                  |
 | Dockerfile                                  | dockerls                                             |
 | application.yml / application.properties    | spring-boot.nvim (Spring Boot server, through jdtls) |
 | pom.xml                                     | lemminx                                              |

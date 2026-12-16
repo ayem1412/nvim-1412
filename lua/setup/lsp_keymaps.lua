@@ -3,7 +3,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('cfg_lsp_attach', { clear = true }),
   callback = function(ev)
     local client = vim.lsp.get_client_by_id(ev.data.client_id)
-    local function map(lhs, rhs, desc, mode) vim.keymap.set(mode or 'n', lhs, rhs, { buffer = ev.buf, desc = desc }) end
+    local function map(lhs, rhs, desc, mode) vim.keymap.set(mode or 'n', lhs, rhs, { buf = ev.buf, desc = desc }) end
     map('gd', function() Snacks.picker.lsp_definitions() end, 'Goto definition')
     map('gD', function() Snacks.picker.lsp_declarations() end, 'Goto declaration')
     map('gr', function() Snacks.picker.lsp_references() end, 'References')

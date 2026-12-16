@@ -1,9 +1,9 @@
 local function augroup(name) return vim.api.nvim_create_augroup('cfg_' .. name, { clear = true }) end
 
--- Highlight on yank
-vim.api.nvim_create_autocmd('TextYankPost', {
+-- Briefly highlight yanked and pasted text
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
   group = augroup 'highlight_yank',
-  callback = function() vim.hl.on_yank() end,
+  callback = function() vim.hl.hl_op() end,
 })
 
 -- Resize splits when the window is resized
@@ -36,7 +36,7 @@ vim.api.nvim_create_autocmd('FileType', {
   pattern = { 'help', 'lspinfo', 'man', 'qf', 'query', 'checkhealth', 'dap-float', 'dbout' },
   callback = function(ev)
     vim.bo[ev.buf].buflisted = false
-    vim.keymap.set('n', 'q', '<cmd>close<cr>', { buffer = ev.buf, silent = true })
+    vim.keymap.set('n', 'q', '<cmd>close<cr>', { buf = ev.buf, silent = true })
   end,
 })
 

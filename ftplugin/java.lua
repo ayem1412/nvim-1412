@@ -72,7 +72,7 @@ jdtls.start_or_attach {
     jdtls.setup_dap { hotcodereplace = 'auto' }
     require('jdtls.dap').setup_dap_main_class_configs()
 
-    local function map(lhs, rhs, desc, mode) vim.keymap.set(mode or 'n', lhs, rhs, { buffer = bufnr, desc = desc }) end
+    local function map(lhs, rhs, desc, mode) vim.keymap.set(mode or 'n', lhs, rhs, { buf = bufnr, desc = desc }) end
     map('<leader>co', jdtls.organize_imports, 'Organize imports')
     map('<leader>cv', jdtls.extract_variable, 'Extract variable')
     map('<leader>cv', function() jdtls.extract_variable(true) end, 'Extract variable', 'v')

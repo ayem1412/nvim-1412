@@ -17,7 +17,6 @@ local parsers = {
   'just',
   'lua',
   'luadoc',
-  'luadoc',
   'markdown',
   'markdown_inline',
   'php',

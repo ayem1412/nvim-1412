@@ -1,6 +1,6 @@
 -- Bootstrap lazy.nvim
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   local out = vim.fn.system {
     'git',
     'clone',
@@ -50,6 +50,7 @@ require('lazy').setup {
   spec = plugin_specs(),
   defaults = { lazy = true, version = false },
   install = { colorscheme = { 'tokyonight', 'habamax' } },
+  rocks = { enabled = false }, -- no plugin here needs luarocks
   checker = { enabled = false }, -- no background update checks: update only with :Lazy sync
   change_detection = { notify = false },
   ui = { border = 'rounded' },

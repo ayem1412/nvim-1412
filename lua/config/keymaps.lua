@@ -68,8 +68,9 @@ map('v', '>', '>gv')
 map('x', 'p', '"_dP')
 
 -- Diagnostics (jumping wraps around: after the last one it goes back to the first)
+local function show_float(_, buf) vim.diagnostic.open_float { bufnr = buf, scope = 'cursor', focus = false } end
 local function jump(count, severity)
-  return function() vim.diagnostic.jump { count = count, severity = severity, float = true } end
+  return function() vim.diagnostic.jump { count = count, severity = severity, on_jump = show_float } end
 end
 local E, W = vim.diagnostic.severity.ERROR, vim.diagnostic.severity.WARN
 map('n', '<leader>dm', function() vim.diagnostic.open_float { scope = 'line' } end, { desc = 'Line diagnostics' })
